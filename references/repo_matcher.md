@@ -11,10 +11,10 @@
 
 Replace the `{{...}}` placeholders below during first-run onboarding (or edit this file directly at any time) with 1 to 5 real public repositories, open tools, or case studies that you actually built and can share on request.
 
-- **From GitHub CLI**: Run `gh repo list <owner> --json name,description` to pull exact live repository slugs and one-line descriptions before filling this table.
+- **From Your Public GitHub Profile**: Copy exact live repository slugs and one-line descriptions from your GitHub repositories page before filling this table.
 - **From Case Studies or Templates**: Use a short, exact lowercase hyphenated slug (for example, `example-invoice-sync`) paired with the prospect domain and one-line operational problem solved.
 - **Starting Without Public Assets**: If you have no public repos or case studies yet, replace the table rows with `None yet` and rely on the fallback rule below.
-- **Automatic Linter Sync**: `scripts/lint_dm.py` reads backticked slugs from the `Verified Asset Slug` column automatically (skipping any unfilled `{{...}}` placeholders), or you can pass a custom list via `--assets <file>`.
+- **In-Prompt Matching**: The skill matches prospects exclusively against backticked slugs in the `Verified Asset Slug` column below (ignoring any unfilled `{{...}}` placeholders).
 
 ## Matching Rules
 

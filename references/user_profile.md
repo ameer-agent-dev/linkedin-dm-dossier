@@ -18,6 +18,6 @@ On the first run of `linkedin-dm-dossier`, if any `{{...}}` placeholder remains 
 
 ## Custom Anti-Spam Bans
 
-Add any extra openers, buzzwords, or phrases you want banned beyond the built-in defaults in `scripts/lint_dm.py` (or write `None (use defaults)` after onboarding):
+Add any extra openers, buzzwords, or phrases you want banned beyond the built-in anti-spam defaults in `SKILL.md` (or write `None (use defaults)` after onboarding):
 
 - **Extra Banned Phrases**: {{EXTRA_BANNED_PHRASES}}

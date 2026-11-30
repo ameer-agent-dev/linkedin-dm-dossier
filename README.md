@@ -2,14 +2,14 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Standard-agentskills.io-06B6D4.svg)](https://agentskills.io)
-[![Python 3 stdlib](https://img.shields.io/badge/Python-3%20stdlib-3776AB.svg)](scripts/lint_dm.py)
+[![Pure Prompt | Gemini Chat Ready](https://img.shields.io/badge/Mode-Pure%20Prompt%20%7C%20Gemini%20Chat%20Ready-10B981.svg)](SKILL.md)
 [![skills.sh](https://img.shields.io/badge/skills.sh-linkedin--dm--dossier-111827.svg)](https://skills.sh/ameer-agent-dev/linkedin-dm-dossier/linkedin-dm-dossier)
 
-An open, account-safe, human-in-the-loop [Agent Skill](https://agentskills.io) (`v2.0.0`) that builds a **30-second ICP lead dossier** and **3 zero-spam warm LinkedIn DM drafts under 45 words** across Claude Code, Codex, Gemini CLI, OpenCode, and other [skills.sh](https://skills.sh) clients.
+An open, account-safe, zero-script, human-in-the-loop [Agent Skill](https://agentskills.io) (`v2.1.0`) that builds a **30-second ICP lead dossier** and **3 zero-spam warm LinkedIn DM drafts under 45 words** across Gemini Chat, Claude, ChatGPT, Codex, Gemini CLI, OpenCode, and other [skills.sh](https://skills.sh) clients.
 
 ## Why This Skill Exists
 
-Outbound DM prompts regularly drift over 50 words, drop unsolicited links in the first message, open with spammy templates (`"Hope you are doing well"`), or invent fake repo slugs. `linkedin-dm-dossier` keeps LinkedIn outreach strictly manual (no login scraping or auto-sending) and checks ICP score arithmetic, the 44-word hard ceiling, sentence counts, anti-spam rules, and proof-of-reading overlap via `scripts/lint_dm.py`.
+Outbound DM prompts regularly drift over 50 words, drop unsolicited links in the first message, open with spammy templates (`"Hope you are doing well"`), or invent fake repo slugs. `linkedin-dm-dossier` keeps LinkedIn outreach strictly manual (no login scraping or auto-sending) and enforces ICP score arithmetic, the 44-word hard ceiling (aiming for 36 to 42 words), sentence counts, anti-spam rules, and proof-of-reading overlap through a mandatory pre-output self-audit & repair loop.
 
 ## One-Command Install
 
@@ -17,7 +17,7 @@ Outbound DM prompts regularly drift over 50 words, drop unsolicited links in the
 npx skills add ameer-agent-dev/linkedin-dm-dossier
 ```
 
-Manual install paths (copy the repository folder into your client's skills directory):
+Manual install paths (copy the repository folder into your client's skills directory, or upload the folder in Gemini Chat):
 
 - **Claude Code**: `~/.claude/skills/linkedin-dm-dossier`
 - **Codex**: `~/.codex/skills/linkedin-dm-dossier`
@@ -53,28 +53,13 @@ linkedin-dm-dossier/
 ├── LICENSE
 ├── .gitignore
 ├── README.md
-├── references/
-│   ├── icp_rubric.md
-│   ├── repo_matcher.md
-│   └── user_profile.md
-└── scripts/
-    └── lint_dm.py
+└── references/
+    ├── icp_rubric.md
+    ├── repo_matcher.md
+    └── user_profile.md
 ```
 
-Verified CLI usage (`python3 scripts/lint_dm.py --help`):
-
-```bash
-# Show all supported flags
-python3 scripts/lint_dm.py --help
-
-# Validate dossier + 3 DM drafts against pasted prospect source text
-python3 scripts/lint_dm.py --file draft_output.txt --source pasted_prospect.txt
-
-# Validate against a custom asset list or allow links when prospect asked for one
-python3 scripts/lint_dm.py --file draft_output.txt --source pasted_prospect.txt --assets assets.json --allow-links --json
-```
-
-Supported flags verified from `--help`: `--file`, `--source`, `--assets`, `--allow-links`, and `--json`.
+**Zero-Script Rigor (Gemini Chat Compatible):** Every response passes a 6-point Pre-Output Self-Audit & Repair Loop checking 5-field dossier completeness, `ICP Breakdown` arithmetic and tier mapping, exact `references/repo_matcher.md` slug matching, `8` to `44` word / `2` to `3` sentence caps, proof-of-reading overlap, and anti-spam hygiene with zero executable scripts required.
 
 ## Synthetic Walkthrough
 
@@ -108,12 +93,12 @@ Saw your comment on Friday invoice reconciliation taking six hours across vendor
 | # | Skill | Role in Workflow | Install |
 | :--- | :--- | :--- | :--- |
 | 1 | [linkedin-niche-radar](https://github.com/ameer-agent-dev/linkedin-niche-radar) | 48-hour niche research & 3-style hook mining | `npx skills add ameer-agent-dev/linkedin-niche-radar` |
-| 2 | [linkedin-post-engine](https://github.com/ameer-agent-dev/linkedin-post-engine) | Humanized posts, First Comments & C2PA-free visuals | `npx skills add ameer-agent-dev/linkedin-post-engine` |
+| 2 | [linkedin-post-engine](https://github.com/ameer-agent-dev/linkedin-post-engine) | Humanized posts, First Comments & visual specs | `npx skills add ameer-agent-dev/linkedin-post-engine` |
 | 3 | [linkedin-comment-engine](https://github.com/ameer-agent-dev/linkedin-comment-engine) | 6 proof-of-reading comments routed by post type | `npx skills add ameer-agent-dev/linkedin-comment-engine` |
-| 4 | [linkedin-visual-studio](https://github.com/ameer-agent-dev/linkedin-visual-studio) | Deterministic PDF carousels & vector/metric cards | `npx skills add ameer-agent-dev/linkedin-visual-studio` |
+| 4 | [linkedin-visual-studio](https://github.com/ameer-agent-dev/linkedin-visual-studio) | HTML/SVG carousels, vector/metric cards & Thumbnails | `npx skills add ameer-agent-dev/linkedin-visual-studio` |
 | 5 | [linkedin-github-storyteller](https://github.com/ameer-agent-dev/linkedin-github-storyteller) | Commit-verified build-in-public LinkedIn posts | `npx skills add ameer-agent-dev/linkedin-github-storyteller` |
 | 6 | [linkedin-dm-dossier](https://github.com/ameer-agent-dev/linkedin-dm-dossier) | 30-second ICP lead dossier & 3 warm DMs under 45 words | `npx skills add ameer-agent-dev/linkedin-dm-dossier` |
-| 7 | [linkedin-analytics-loop](https://github.com/ameer-agent-dev/linkedin-analytics-loop) | Dwell-time/save analytics & git-apply voice patches | `npx skills add ameer-agent-dev/linkedin-analytics-loop` |
+| 7 | [linkedin-analytics-loop](https://github.com/ameer-agent-dev/linkedin-analytics-loop) | Dwell-time/save analytics & append-block voice patches | `npx skills add ameer-agent-dev/linkedin-analytics-loop` |
 
 ## Maintainer & License
 
